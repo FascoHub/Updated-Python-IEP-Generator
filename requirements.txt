@@ -1,0 +1,5 @@
+flask>=3.0
+reportlab>=4.0
+python-docx>=1.0
+pytest>=8.0
+playwright>=1.40   # only needed for tests/e2e_browser.py
