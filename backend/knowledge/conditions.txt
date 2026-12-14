@@ -1,0 +1,130 @@
+CONDITION NOTES FOR IEP DRAFTING
+Version 1.0 | Written 2026-11-29 | Review status: [PENDING SPECIALIST REVIEW]
+Basis: general special-education practice, and the five-component goal format
+(condition, behaviour, criterion, measurement, timeframe) used in IEP goal-writing
+guidance such as IRIS Center and state education departments. This is a working
+summary written for this app. It is not copied from any single document.
+
+HOW TO USE THESE NOTES
+- These notes are supporting context only. The learner's own assessment data decides
+  the goals. A diagnosis label alone never decides a goal or an accommodation.
+- Choose needs only where the learner input gives evidence for them.
+- Do not diagnose or confirm a diagnosis. Treat the stated need as given.
+- Behaviour goals are written positively: what the learner WILL do, in observable terms.
+- Every goal needs a baseline from the input. If there is none, write
+  "[Baseline data required]" and list it under information_needed.
+
+==============================================================
+1. DYSLEXIA
+Typical presentation: slow or inaccurate word reading, difficulty sounding out
+unfamiliar words, weak spelling. Listening comprehension and spoken language are
+often strong. May avoid reading aloud or reading-heavy tasks and feel anxious about them.
+Common need areas: phonological awareness, letter-sound knowledge, decoding of
+multisyllabic words, reading fluency, spelling, comprehension of text read independently,
+reading confidence, starting reading tasks.
+Goal patterns: words read correctly from a weekly list; words correct per minute on a
+familiar passage with accuracy percentage; comprehension questions answered after
+independent reading.
+Accommodations: extra time; text and word problems read aloud; oral or scribed answers
+in content subjects; spelling not penalised in content-subject writing; printed copy of
+board notes; personal word bank; chance to rehearse a passage before reading aloud;
+clear print with generous spacing.
+Teaching strategies: explicit, step-by-step phonics; multisensory practice; syllable
+division; repeated reading with modelling; build on oral strengths.
+Cautions: weak reading does not mean weak ability. Maths word problems may need reading
+support even when calculation is strong.
+
+==============================================================
+2. DYSCALCULIA
+Typical presentation: difficulty with number sense, comparing quantities, counting,
+recalling number facts, place value, calculation steps, telling time, handling money and
+word problems. Often anxious about maths. Reading and writing may be at grade level.
+Common need areas: number sense and quantity, number-fact recall, place value, using
+calculation procedures, word-problem understanding, time and money, maths confidence.
+Goal patterns: number facts answered correctly in a set time; reading and writing numbers
+to a given place value; solving word problems using a taught step routine; telling time to
+a set precision.
+Accommodations: counters, number lines and place-value charts; fact sheet when recall is
+not the skill being assessed; extra time; worked examples; squared paper to line up digits;
+tasks broken into short steps; word problems read aloud if reading is a separate need.
+Teaching strategies: move from concrete objects, to drawings, to numbers; visual models;
+small steps; short daily fact practice; real contexts such as market prices and measuring.
+Cautions: check whether weak maths comes from missed teaching or from reading difficulty
+before assuming a maths-specific need.
+
+==============================================================
+3. DYSGRAPHIA
+Typical presentation: hard-to-read handwriting, slow or tiring writing, inconsistent
+letter formation and spacing, difficulty copying from the board, spelling errors, short
+written work even when spoken ideas are rich. May avoid writing tasks.
+Common need areas: letter formation, handwriting legibility and speed, copying, spelling,
+organising and composing sentences and paragraphs, planning before writing.
+Goal patterns: letters formed correctly and legibly from memory; copying a short text from
+the board in a set time with accuracy; writing a sentence or paragraph with a taught
+structure, scored on a rubric.
+Accommodations: extra time; oral or scribed answers; reduced copying (printed notes or
+partly completed notes); lined or raised-line paper; pencil grips; marking content, not
+handwriting; typing where a device is available; planning organiser and sentence starters.
+Teaching strategies: short daily handwriting practice with explicit modelling; separate
+composing from editing; talk, plan, then write; graphic organisers.
+Cautions: often occurs together with dyslexia. Record handwriting, spelling and
+composition separately in the baseline so each can be addressed on its own evidence.
+
+==============================================================
+4. ADHD
+Typical presentation: difficulty sustaining attention, starting and finishing tasks,
+organising materials, following multi-step instructions; impulsivity and restlessness.
+Performance often varies by task and may be stronger in hands-on activities. May affect
+friendships and confidence.
+Common need areas: task initiation, staying on task, task completion, organisation of
+materials, following multi-step directions, impulse control and self-regulation,
+turn-taking, peer relationships.
+Goal patterns: starts the first step within a set time with no more than a set number of
+reminders; stays on task for a set number of minutes in a set number of observations;
+completes a set proportion of assigned items; follows a two- or three-step instruction.
+Accommodations: seat near the teacher and away from distractions; tasks split into short
+steps with a checklist and visual timer; planned movement breaks; discreet cues to begin;
+instructions given orally and in writing; frequent specific praise; regular check-ins;
+extra time.
+Teaching strategies: clear routines; short tasks; immediate feedback; gradually fading
+prompts; consistent expectations shared with parents.
+Cautions: ADHD often occurs together with learning difficulties. Academic goals must come
+from academic evidence, not from the ADHD label. Avoid goals phrased as "stop" or "reduce".
+
+==============================================================
+5. MULTIPLE / CO-OCCURRING NEEDS
+How to handle: treat each documented need on its own evidence, then combine.
+- Keep the plan manageable: 3 to 5 goals in total. Address first the need that most limits
+  access to learning (for example, decoding before comprehension) and note the others as
+  "revisit at first review".
+- Make accommodations work together and avoid duplicates.
+- Consider workload and fatigue across the day.
+- Where evidence for one of the stated needs is missing, say so under information_needed.
+Common combinations: dyslexia with dysgraphia (reading and writing); dyslexia with ADHD
+(reading plus task initiation); dyscalculia with ADHD; dysgraphia with ADHD.
+
+==============================================================
+NIGERIAN CLASSROOM CONTEXT
+- English is usually the language of instruction. Record the learner's home language
+  (for example Igbo, Yoruba, Hausa). Do not confuse learning English with a learning
+  disability, and say when language may be contributing.
+- Classes are often large and devices or electricity may be limited. Prefer low-cost
+  accommodations: printed notes, seating, oral answers, peer partners, hand-made word
+  banks, number lines and counters made from local materials. Treat technology as optional.
+- Specialists (educational psychologist, speech therapist) may be unavailable. List
+  realistic roles first (class teacher, special-needs coordinator, parent or carer, head
+  teacher or delegate) and mark any specialist as "to be confirmed".
+- The school year has three terms. Set benchmarks at the end of each term.
+- Suggest home activities that need no special materials. Keep parents informed with a
+  short written progress note each term.
+- Recommend hearing and vision screening when it has not been recorded.
+- The target is Basic 1 to 6. Use the school's own grade wording consistently.
+
+==============================================================
+GOAL WRITING CHECKLIST
+- Five components: condition, behaviour, criterion, method of measurement, timeframe.
+- A baseline taken from the learner input, with its date where given.
+- Three benchmarks: end of First, Second and Third Term.
+- Criteria set from the assessed baseline, not from a generic grade norm.
+- A line of evidence linking the goal to the input.
+- A matching entry in the progress-monitoring plan (what, how, how often, who).

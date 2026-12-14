@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IEP Generator for Schoolteachers & Students</title>
+<style>
+  :root { --ink:#1f2933; --muted:#667085; --line:#d9dee5; --accent:#1f5f8b; --warn:#fff6e0; --ok:#e8f5ec; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 system-ui, Segoe UI, Arial, sans-serif; color:var(--ink); background:#f6f7f9; }
+  header { background:var(--accent); color:#fff; padding:12px 20px; display:flex; justify-content:space-between; align-items:center; }
+  header h1 { font-size:18px; margin:0; }
+  main { max-width:960px; margin:20px auto; padding:0 16px 80px; }
+  fieldset { background:#fff; border:1px solid var(--line); border-radius:8px; margin:0 0 16px; padding:14px 16px; }
+  legend { font-weight:600; padding:0 6px; }
+  label { display:block; font-size:13px; color:var(--muted); margin:10px 0 3px; }
+  input, textarea { width:100%; padding:7px 9px; border:1px solid var(--line); border-radius:6px; font:inherit; background:#fff; }
+  textarea { resize:vertical; min-height:38px; }
+  input:disabled, textarea:disabled { background:#f2f4f7; color:var(--ink); }
+  .row { display:grid; gap:12px; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); }
+  .team { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:6px; }
+  .checks label { display:inline-flex; gap:6px; align-items:center; margin:6px 14px 0 0; color:var(--ink); font-size:14px; }
+  .checks input { width:auto; }
+  button { font:inherit; padding:8px 16px; border:0; border-radius:6px; background:var(--accent); color:#fff; cursor:pointer; }
+  button.alt { background:#fff; color:var(--accent); border:1px solid var(--accent); }
+  button.x, button.add { background:none; color:var(--accent); padding:2px 8px; }
+  button:disabled { opacity:.5; cursor:default; }
+  .bar { position:sticky; top:0; z-index:5; background:#fff; border:1px solid var(--line); border-radius:8px; padding:10px 14px; margin-bottom:16px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; }
+  .badge { font-weight:600; } .badge.draft { color:#9a6700; } .badge.ok { color:#1a7f37; }
+  .note { background:var(--warn); border:1px solid #f0d58a; border-radius:8px; padding:10px 14px; margin-bottom:16px; font-size:14px; }
+  .todo { background:var(--warn); border-color:#f0d58a; }
+  .todo .item { display:flex; gap:8px; margin-top:6px; }
+  .summary { background:#fff; border:1px solid var(--line); border-radius:8px; padding:12px 16px; margin-bottom:16px; }
+  .scroll { overflow-x:auto; margin-top:6px; }
+  table { border-collapse:collapse; width:100%; min-width:560px; }
+  th, td { border:1px solid var(--line); padding:4px; vertical-align:top; text-align:left; font-size:13px; }
+  th { background:#f2f4f7; }
+  .ro { display:block; padding:4px 6px; color:var(--muted); }
+  #err { color:#b42318; margin:10px 0; white-space:pre-wrap; }
+  [hidden] { display:none !important; }
+  @media print { header, .bar, button { display:none; } }
+</style>
+</head>
+<body>
+<header><h1>IEP Assist</h1><span>Basic 1 to 6</span></header>
+<main>
+  <div id="err"></div>
+
+  <!-- ============ VIEW 1: intake form ============ -->
+  <section id="formView">
+    <fieldset><legend>Learner</legend>
+      <div class="row">
+        <div><label for="name">Full name</label><input id="name"></div>
+        <div><label for="school">School</label><input id="school"></div>
+        <div><label for="grade">Grade</label><input id="grade" placeholder="Basic 5"></div>
+        <div><label for="age">Age</label><input id="age" type="number" min="3" max="18"></div>
+      </div>
+      <label>Identified need (tick all that apply)</label>
+      <div class="checks" id="diagnosis">
+        <label><input type="checkbox" value="Dyslexia">Dyslexia</label>
+        <label><input type="checkbox" value="Dyscalculia">Dyscalculia</label>
+        <label><input type="checkbox" value="Dysgraphia">Dysgraphia</label>
+        <label><input type="checkbox" value="ADHD">ADHD</label>
+        <label><input type="checkbox" value="Multiple/co-occurring">Multiple / co-occurring</label>
+      </div>
+    </fieldset>
+
+    <fieldset><legend>IEP dates</legend>
+      <div class="row">
+        <div><label for="meeting_date">IEP meeting date</label><input id="meeting_date" type="date"></div>
+        <div><label for="iep_start">IEP start date</label><input id="iep_start" type="date"></div>
+        <div><label for="t1">End of term 1</label><input id="t1" type="date"></div>
+        <div><label for="t2">End of term 2</label><input id="t2" type="date"></div>
+        <div><label for="t3">End of term 3</label><input id="t3" type="date"></div>
+        <div><label for="weeks">Informal check every (weeks)</label><input id="weeks" type="number" min="1" max="26" value="6"></div>
+      </div>
+    </fieldset>
+
+    <fieldset><legend>IEP team, parent/carer and consent</legend>
+      <div class="team"><input placeholder="Name" class="tn"><input placeholder="Role" class="tr" value="Class teacher"></div>
+      <div class="team"><input placeholder="Name" class="tn"><input placeholder="Role" class="tr" value="Special-needs coordinator"></div>
+      <div class="team"><input placeholder="Name" class="tn"><input placeholder="Role" class="tr" value="Head teacher or delegate"></div>
+      <div class="row">
+        <div><label for="parent_name">Parent/carer name</label><input id="parent_name"></div>
+        <div><label for="consent_date">Consent date (if given)</label><input id="consent_date" type="date"></div>
+      </div>
+      <div class="checks"><label><input type="checkbox" id="consent_given">Parent/carer has given consent</label></div>
+    </fieldset>
+
+    <fieldset><legend>Assessment information</legend>
+      <label for="reading">Reading (scores, observations, dates)</label><textarea id="reading" rows="3"></textarea>
+      <label for="writing">Writing and spelling</label><textarea id="writing" rows="3"></textarea>
+      <label for="mathematics">Mathematics</label><textarea id="mathematics" rows="3"></textarea>
+      <label for="behaviour">Behaviour and functional skills</label><textarea id="behaviour" rows="3"></textarea>
+      <label for="strengths">Strengths and interests (include home languages)</label><textarea id="strengths" rows="3"></textarea>
+      <label for="concerns">Concerns and priorities (learner and family)</label><textarea id="concerns" rows="3"></textarea>
+    </fieldset>
+    <button id="go">Generate IEP draft</button>
+  </section>
+
+  <!-- ============ VIEW 2: review, edit, save, approve ============ -->
+  <section id="planView" hidden></section>
+</main>
+
+<script>
+// Backend address. Change this when the API is deployed.
+const API = "http://localhost:8000";
+
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+const nice = s => /^\d{4}-\d{2}-\d{2}$/.test(s || "")
+  ? new Date(s + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : (s || "");
+const label = k => k.replace(/_/g, " ").replace(/^./, c => c.toUpperCase());
+const err = m => { $("err").textContent = m || ""; if (m) window.scrollTo(0, 0); };
+
+let rec = null, plan = null, locked = false;
+
+async function api(path, opts) {
+  const r = await fetch(API + path, opts);
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) {
+    const det = d.detail;
+    throw new Error(Array.isArray(det) ? det.map(x => x.loc.slice(1).join(".") + ": " + x.msg).join("\n") : det || "Request failed");
+  }
+  return d;
+}
+const send = (method, body) => ({ method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+
+// ---------- Form -> backend ----------
+function collect() {
+  const v = id => $(id).value.trim();
+  return {
+    name: v("name"), school: v("school"), grade: v("grade"), age: +v("age"),
+    diagnosis: [...document.querySelectorAll("#diagnosis input:checked")].map(i => i.value),
+    meeting_date: v("meeting_date"), iep_start: v("iep_start"),
+    term_ends: [v("t1"), v("t2"), v("t3")], check_every_weeks: +v("weeks") || 6,
+    team: [...document.querySelectorAll(".team")]
+      .map(r => ({ name: r.querySelector(".tn").value.trim(), role: r.querySelector(".tr").value.trim() }))
+      .filter(m => m.name),
+    parent_name: v("parent_name"), consent_given: $("consent_given").checked, consent_date: v("consent_date") || null,
+    reading: v("reading"), writing: v("writing"), mathematics: v("mathematics"),
+    behaviour: v("behaviour"), strengths: v("strengths"), concerns: v("concerns"),
+  };
+}
+
+$("go").onclick = async () => {
+  err(); const b = $("go"); b.disabled = true; b.textContent = "Generating... this can take up to a minute";
+  try { showPlan(await api("/api/ieps/generate", send("POST", collect()))); }
+  catch (e) { err(e.message); }
+  finally { b.disabled = false; b.textContent = "Generate IEP draft"; }
+};
+
+// ---------- Plan editor ----------
+const RO = new Set(["due_date", "date", "type"]);          // calculated by the backend
+const NUM = new Set(["minutes_per_week", "due_term", "term"]);
+const DATE = new Set(["start_date", "end_date"]);
+
+function showPlan(r) {
+  rec = r; plan = structuredClone(r.final || r.ai_draft); locked = !!r.approved_at;
+  location.hash = r.id; $("formView").hidden = true; $("planView").hidden = false; draw();
+}
+
+function grow(t) { t.style.height = "auto"; t.style.height = t.scrollHeight + 2 + "px"; }
+
+function field(obj, k) {
+  const v = obj[k];
+  if (RO.has(k)) return el("span", "ro", nice(v));
+  let i;
+  if (NUM.has(k)) {
+    i = el("input"); i.type = "number"; i.min = 0; i.value = v ?? "";
+    i.oninput = () => obj[k] = i.value === "" ? null : +i.value;
+  } else if (DATE.has(k)) {
+    i = el("input"); i.type = "date"; i.value = v || "";
+    i.oninput = () => obj[k] = i.value;
+  } else {
+    const list = Array.isArray(v);
+    i = el("textarea"); i.value = list ? v.join("\n") : v ?? "";
+    i.oninput = () => { obj[k] = list ? i.value.split("\n").filter(x => x.trim()) : i.value; grow(i); };
+    requestAnimationFrame(() => grow(i));
+  }
+  i.disabled = locked; return i;
+}
+
+function labelled(parent, obj, k, text) { parent.appendChild(el("label", "", text || label(k))); parent.appendChild(field(obj, k)); }
+
+function table(rows, cols, blank) {
+  const box = el("div", "scroll"), t = el("table"), head = t.createTHead().insertRow();
+  cols.forEach(c => head.appendChild(el("th", "", label(c))));
+  const canEdit = blank && !locked;
+  if (canEdit) head.appendChild(el("th"));
+  const body = t.createTBody();
+  rows.forEach((r, n) => {
+    const tr = body.insertRow();
+    cols.forEach(c => tr.insertCell().appendChild(field(r, c)));
+    if (canEdit) { const b = el("button", "x", "×"); b.title = "Remove row"; b.onclick = () => { rows.splice(n, 1); draw(); }; tr.insertCell().appendChild(b); }
+  });
+  box.appendChild(t);
+  if (canEdit) { const b = el("button", "add", "+ Add row"); b.onclick = () => { rows.push({ ...blank }); draw(); }; box.appendChild(b); }
+  return box;
+}
+
+function section(title) { const f = el("fieldset"); f.appendChild(el("legend", "", title)); $("planView").appendChild(f); return f; }
+
+function draw() {
+  const V = $("planView"); V.replaceChildren(); const L = rec.learner;
+
+  const bar = el("div", "bar"), st = el("span", "badge " + (locked ? "ok" : "draft"),
+    locked ? `Approved by ${rec.approved_by} on ${nice(rec.approved_at)}` : "DRAFT: not yet approved");
+  const btns = el("span");
+  const mk = (text, cls, fn) => { const b = el("button", cls, text); b.onclick = fn; btns.appendChild(b); btns.appendChild(document.createTextNode(" ")); };
+  mk("New IEP", "alt", () => { location.hash = ""; V.hidden = true; $("formView").hidden = false; });
+  if (!locked) mk("Save edits", "alt", () => run(save));
+  mk("Download Word file", "alt", () => run(async () => { if (!locked) await save(); window.location = `${API}/api/ieps/${rec.id}/export`; }));
+  if (!locked) mk("Approve", "", () => run(approve));
+  bar.append(st, btns); V.appendChild(bar);
+
+  V.appendChild(el("div", "note", "AI-assisted draft. Review, verify and adapt all content using assessment evidence and professional judgement before implementation."));
+
+  const sum = el("div", "summary");
+  [`${L.name}, ${L.grade}, age ${L.age}. ${L.school}`,
+   `Identified need: ${L.diagnosis.join(", ")}`,
+   `IEP period: ${nice(L.iep_start)} to ${nice(L.term_ends[2])}`,
+   `Parent/carer: ${L.parent_name || "not entered"}. Consent: ${L.consent_given ? "given" + (L.consent_date ? " on " + nice(L.consent_date) : "") : "not yet recorded"}`,
+   `Team: ${L.team.map(m => `${m.name} (${m.role})`).join("; ") || "not entered"}`]
+    .forEach(t => sum.appendChild(el("div", "", t)));
+  V.appendChild(sum);
+
+  // Information still needed: a to-do list on screen. Anything left prints in the Word file.
+  const need = plan.information_needed;
+  if (need.length) {
+    const f = section(`Still to confirm (${need.length})`); f.classList.add("todo");
+    f.appendChild(el("div", "", locked ? "These items were still open at approval."
+      : "Resolve each item, then tick it off. Anything left is printed in the document."));
+    need.forEach((text, n) => {
+      const row = el("div", "item"), i = el("textarea"); i.value = text; i.rows = 2; i.disabled = locked;
+      i.oninput = () => need[n] = i.value; row.appendChild(i);
+      if (!locked) { const b = el("button", "alt", "Done"); b.onclick = () => { need.splice(n, 1); draw(); }; row.appendChild(b); }
+      f.appendChild(row);
+    });
+  }
+
+  let s = section("Strengths"); s.appendChild(field(plan, "strengths")); s.appendChild(el("label", "", "One item per line"));
+  s = section("Present levels"); s.appendChild(field(plan, "present_levels"));
+  s = section("Identified needs"); s.appendChild(field(plan, "needs")); s.appendChild(el("label", "", "One item per line"));
+
+  plan.goals.forEach((g, n) => {
+    const f = section(`Goal ${n + 1}`);
+    ["area", "annual_goal", "condition", "behaviour", "criterion", "measurement", "baseline", "evidence"].forEach(k => labelled(f, g, k));
+    labelled(f, g, "due_term", "Due term (1, 2 or 3)"); labelled(f, g, "due_date", "Due date (calculated)");
+    f.appendChild(el("label", "", "Benchmarks")); f.appendChild(table(g.benchmarks, ["term", "target", "date"]));
+  });
+
+  s = section("Accommodations");
+  s.appendChild(table(plan.accommodations, ["accommodation", "reason", "frequency"], { accommodation: "", reason: "", frequency: "" }));
+  s = section("Teaching strategies"); s.appendChild(field(plan, "teaching_strategies")); s.appendChild(el("label", "", "One item per line"));
+  s = section("Services and professional roles");
+  s.appendChild(table(plan.services, ["provider", "service", "minutes_per_week", "place", "start_date", "end_date"],
+    { provider: "", service: "", minutes_per_week: null, place: "", start_date: "", end_date: "" }));
+  s = section("Transition"); s.appendChild(field(plan, "transition"));
+  s = section("Progress monitoring and review dates"); s.appendChild(field(plan, "monitoring"));
+  s.appendChild(table(plan.review_schedule, ["date", "type"]));
+}
+
+async function run(fn) { err(); try { await fn(); } catch (e) { err(e.message); } }
+
+async function save() { rec = await api(`/api/ieps/${rec.id}`, send("PUT", plan)); plan = structuredClone(rec.final); draw(); }
+
+async function approve() {
+  const who = prompt("Approved by (name and role):");
+  if (!who) return;
+  await save();
+  rec = await api(`/api/ieps/${rec.id}/approve`, send("POST", { approved_by: who }));
+  showPlan(rec);
+}
+
+// Reopen a saved plan from the address, e.g. index.html#3
+if (location.hash.length > 1) run(async () => showPlan(await api("/api/ieps/" + location.hash.slice(1))));
+</script>
+</body>
+</html>
