@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IEP Assist</title>
+<style>
+  :root {
+    --bg:#f1f5fb; --surface:#fff; --surface-2:#eaf0f9; --ink:#0d1b2e; --muted:#475a74; --line:#cfdbeb;
+    --brand:#12356b; --accent:#0b7a70; --gold:#e9b949; --btn:#12356b; --brand-text:#12356b; --brand-soft:#e6ecf5;
+    --ok:#0b6b5e; --ok-soft:#e0f4ef; --warn:#8a4b06; --warn-soft:#fdf0d6; --danger:#b42318; --danger-soft:#fdecea;
+    --hero1:#0e2a55; --hero2:#0f5a78; --shadow:0 1px 2px rgba(15,31,51,.06), 0 4px 16px rgba(15,31,51,.05);
+  }
+  @media (prefers-color-scheme: dark) { :root {
+    --bg:#09111f; --surface:#101a2c; --surface-2:#16233a; --ink:#e8eef8; --muted:#a3b4cc; --line:#28385a;
+    --btn:#2f5fd0; --brand-text:#9ab8ff; --brand-soft:#16233a; --ok:#5fd3bf; --ok-soft:#0f2b2a;
+    --warn:#f0b866; --warn-soft:#33260f; --danger:#ff9a8f; --danger-soft:#35171a; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.55 system-ui, "Segoe UI", Roboto, Arial, sans-serif; color:var(--ink); background:var(--bg);
+    background-image:radial-gradient(50rem 26rem at -10% 0, color-mix(in srgb, var(--gold) 20%, transparent), transparent 60%),
+                     radial-gradient(60rem 30rem at 110% -10%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 60%);
+    background-attachment:fixed; }
+  .wrap { max-width:980px; margin:0 auto; padding:0 16px; }
+  .app-header { background:linear-gradient(95deg, var(--hero1), var(--hero2)); color:#fff; border-bottom:3px solid var(--gold); box-shadow:0 2px 14px rgba(8,20,45,.25); }
+  .head { display:flex; align-items:center; gap:12px; padding-top:12px; padding-bottom:12px; }
+  .logo { width:40px; height:40px; border-radius:12px; background:var(--gold); display:flex; align-items:center; justify-content:center; box-shadow:var(--shadow); }
+  .brand { font-size:18px; font-weight:800; line-height:1.2; }
+  .tag { font-size:12px; opacity:.85; }
+  .grade-note { margin-left:auto; font-size:12px; opacity:.85; }
+  main { max-width:980px; margin:24px auto; padding:0 16px 90px; }
+  .hero { position:relative; overflow:hidden; color:#fff; border-radius:24px; padding:28px 28px 30px; margin-bottom:18px; background:linear-gradient(120deg, var(--hero1), var(--hero2)); box-shadow:var(--shadow); }
+  .hero::before { content:""; position:absolute; right:-60px; top:-60px; width:240px; height:240px; border-radius:50%; background:radial-gradient(circle at 30% 30%, var(--gold), transparent 68%); opacity:.5; }
+  .hero > * { position:relative; }
+  .eyebrow { margin:0; font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); }
+  .hero h1 { margin:6px 0 8px; font-size:26px; line-height:1.25; }
+  .hero p { margin:0; max-width:620px; opacity:.9; }
+  fieldset { --bar:var(--brand); --bar-fg:#fff; background:var(--surface); border:1px solid var(--line); border-left:6px solid var(--bar); border-radius:16px; margin:0 0 16px; padding:18px 20px 20px; box-shadow:var(--shadow); min-width:0; }
+  fieldset:nth-of-type(4n+2) { --bar:var(--accent); }
+  fieldset:nth-of-type(4n+3) { --bar:var(--gold); --bar-fg:#0b1b34; }
+  fieldset:nth-of-type(4n) { --bar:#c2570c; }
+  legend { float:left; width:100%; display:flex; align-items:center; padding:0; margin:0 0 12px; font-size:18px; font-weight:700; }
+  legend + * { clear:both; }
+  #formView { counter-reset:sec; }
+  #formView legend::before { counter-increment:sec; content:counter(sec); display:inline-flex; align-items:center; justify-content:center; min-width:28px; height:28px; margin-right:10px; border-radius:8px; background:var(--bar); color:var(--bar-fg); font-size:14px; font-weight:800; }
+  label { display:block; font-size:13px; font-weight:600; color:var(--muted); margin:12px 0 4px; }
+  input, textarea, select { width:100%; min-height:42px; padding:8px 12px; border:1px solid var(--line); border-radius:12px; font:inherit; color:var(--ink); background:var(--surface); }
+  input:hover, textarea:hover, select:hover { border-color:var(--brand-text); }
+  input:focus, textarea:focus, select:focus { outline:3px solid color-mix(in srgb, var(--gold) 70%, transparent); outline-offset:1px; border-color:var(--brand-text); }
+  textarea { resize:vertical; line-height:1.55; }
+  input:disabled, textarea:disabled { background:var(--surface-2); color:var(--ink); opacity:1; }
+  .row { display:grid; gap:14px; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); }
+  .team { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:8px; }
+  .checks label { display:inline-flex; align-items:center; gap:8px; margin:6px 8px 0 0; padding:8px 14px; color:var(--ink); font-size:14px; font-weight:600; border:1px solid var(--line); border-radius:999px; background:var(--surface); cursor:pointer; }
+  .checks label:hover { background:var(--surface-2); }
+  .checks input { width:18px; height:18px; min-height:0; padding:0; accent-color:var(--brand); }
+  button { font:inherit; font-weight:600; min-height:40px; padding:8px 16px; border:0; border-radius:12px; background:var(--btn); color:#fff; cursor:pointer; transition:opacity .15s, background .15s; }
+  button:hover { opacity:.9; }
+  button:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
+  button.alt { background:var(--surface); color:var(--brand-text); border:1px solid var(--line); }
+  button.alt:hover { background:var(--surface-2); opacity:1; }
+  button.x, button.add { min-height:0; background:none; color:var(--brand-text); padding:4px 10px; }
+  button:disabled { opacity:.5; cursor:default; }
+  #go { margin-top:4px; padding:12px 28px; background:var(--gold); color:#0b1b34; font-weight:800; box-shadow:var(--shadow); }
+  .bar { position:sticky; top:8px; z-index:5; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-bottom:16px; padding:10px 14px; background:var(--surface); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); }
+  .bar > span:last-child { display:flex; flex-wrap:wrap; gap:8px; }
+  .badge { display:inline-flex; align-items:center; border-radius:999px; padding:5px 14px; font-size:13px; font-weight:700; }
+  .badge.draft { background:var(--warn-soft); color:var(--warn); }
+  .badge.ok { background:var(--ok-soft); color:var(--ok); }
+  .note { margin-bottom:16px; padding:12px 16px; font-size:14px; background:var(--brand-soft); border-left:4px solid var(--brand-text); border-radius:12px; }
+  .summary { margin-bottom:16px; padding:14px 18px; background:var(--surface); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); }
+  .summary div:first-child { font-size:17px; font-weight:700; }
+  .summary div + div { color:var(--muted); font-size:14px; }
+  fieldset.todo { --bar:#c2570c; background:var(--warn-soft); }
+  .todo .item { display:flex; gap:8px; margin-top:8px; align-items:flex-start; }
+  .scroll { overflow-x:auto; margin-top:6px; }
+  table { border-collapse:separate; border-spacing:0; width:100%; min-width:580px; border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  th, td { padding:5px; vertical-align:top; text-align:left; font-size:13px; border-bottom:1px solid var(--line); }
+  tr:last-child td { border-bottom:0; }
+  th { background:var(--surface-2); padding:8px; color:var(--muted); }
+  td input, td textarea { min-height:36px; }
+  .ro { display:block; padding:6px 8px; color:var(--muted); }
+  #err { margin:0 0 16px; padding:12px 16px; color:var(--danger); background:var(--danger-soft); border-left:4px solid var(--danger); border-radius:12px; white-space:pre-wrap; font-weight:600; }
+  #err:empty { display:none; }
+  [hidden] { display:none !important; }
+  @media (max-width:560px) { .team { grid-template-columns:1fr; } .hero h1 { font-size:22px; } .grade-note, .tag { display:none; } }
+  @media print { .app-header, .bar, button, .hero { display:none; } body { background:#fff; } fieldset { box-shadow:none; break-inside:avoid; } }
+</style>
+</head>
+<body>
+<header class="app-header"><div class="wrap head">
+  <span class="logo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0b1b34" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6"/></svg></span>
+  <div><div class="brand">IEP Assist</div><div class="tag">AI-Powered Individualised Education Plan Generator</div></div>
+  <span class="grade-note">Primary 1 to 6</span>
+</div></header>
+
+<main>
+  <div id="err" role="alert"></div>
+
+  <!-- ============ VIEW 1: intake form ============ -->
+  <section id="formView">
+    <div class="hero">
+      <p class="eyebrow">New plan</p>
+      <h1>From what you observe to a draft plan you can trust.</h1>
+      <p>Enter the assessment information below. The AI drafts the IEP, then you review, edit and approve it.</p>
+    </div>
+    <div class="note">Names, school, dates and parent details stay on this server. Only the grade, age, identified need, assessment text and team roles are sent to the AI.</div>
+
+    <fieldset><legend>Learner</legend>
+      <div class="row">
+        <div><label for="name">Full name</label><input id="name" autocomplete="off"></div>
+        <div><label for="school">School</label><input id="school"></div>
+        <div><label for="grade">Grade</label>
+          <select id="grade"><option value="">Choose grade</option>
+            <option>Primary 1</option><option>Primary 2</option><option>Primary 3</option>
+            <option>Primary 4</option><option>Primary 5</option><option>Primary 6</option></select></div>
+        <div><label for="age">Age</label><input id="age" type="number" min="3" max="18"></div>
+      </div>
+      <label>Identified need (tick all that apply)</label>
+      <div class="checks" id="diagnosis">
+        <label><input type="checkbox" value="Dyslexia">Dyslexia</label>
+        <label><input type="checkbox" value="Dyscalculia">Dyscalculia</label>
+        <label><input type="checkbox" value="Dysgraphia">Dysgraphia</label>
+        <label><input type="checkbox" value="ADHD">ADHD</label>
+        <label><input type="checkbox" value="Multiple/co-occurring">Multiple / co-occurring</label>
+      </div>
+    </fieldset>
+
+    <fieldset><legend>IEP team, parent/carer and consent</legend>
+      <div class="team"><input placeholder="Name" class="tn"><input placeholder="Role" class="tr" value="Class teacher"></div>
+      <div class="team"><input placeholder="Name" class="tn"><input placeholder="Role" class="tr" value="Special-needs coordinator"></div>
+      <div class="team"><input placeholder="Name" class="tn"><input placeholder="Role" class="tr" value="Head teacher or delegate"></div>
+      <div class="row">
+        <div><label for="parent_name">Parent/carer name</label><input id="parent_name"></div>
+        <div><label for="consent_date">Consent date (if given)</label><input id="consent_date" type="date"></div>
+      </div>
+      <div class="checks"><label><input type="checkbox" id="consent_given">Parent/carer has given consent</label></div>
+    </fieldset>
+
+    <fieldset><legend>Assessment information</legend>
+      <label for="reading">Reading (scores, observations, dates)</label><textarea id="reading" rows="3"></textarea>
+      <label for="writing">Writing and spelling</label><textarea id="writing" rows="3"></textarea>
+      <label for="mathematics">Mathematics</label><textarea id="mathematics" rows="3"></textarea>
+      <label for="behaviour">Behaviour and functional skills</label><textarea id="behaviour" rows="3"></textarea>
+      <label for="strengths">Strengths and interests (include home languages)</label><textarea id="strengths" rows="3"></textarea>
+      <label for="concerns">Concerns and priorities (learner and family)</label><textarea id="concerns" rows="3"></textarea>
+    </fieldset>
+    <button id="go">Generate IEP draft</button>
+  </section>
+
+  <!-- ============ VIEW 2: review, edit, save, approve ============ -->
+  <section id="planView" hidden></section>
+</main>
+
+<script>
+// Backend address. Change this when the API is deployed.
+const API = "http://localhost:8000";
+
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+const nice = s => /^\d{4}-\d{2}-\d{2}$/.test(s || "")
+  ? new Date(s + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : (s || "");
+const label = k => k.replace(/_/g, " ").replace(/^./, c => c.toUpperCase());
+const err = m => { $("err").textContent = m || ""; if (m) window.scrollTo(0, 0); };
+
+let rec = null, plan = null, locked = false;
+
+async function api(path, opts) {
+  const r = await fetch(API + path, opts);
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) {
+    const det = d.detail;
+    throw new Error(Array.isArray(det) ? det.map(x => x.loc.slice(1).join(".") + ": " + x.msg).join("\n") : det || "Request failed");
+  }
+  return d;
+}
+const send = (method, body) => ({ method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+
+// ---------- Form -> backend ----------
+function collect() {
+  const v = id => $(id).value.trim();
+  return {
+    name: v("name"), school: v("school"), grade: v("grade"), age: +v("age"),
+    diagnosis: [...document.querySelectorAll("#diagnosis input:checked")].map(i => i.value),
+    team: [...document.querySelectorAll(".team")]
+      .map(r => ({ name: r.querySelector(".tn").value.trim(), role: r.querySelector(".tr").value.trim() }))
+      .filter(m => m.name),
+    parent_name: v("parent_name"), consent_given: $("consent_given").checked, consent_date: v("consent_date") || null,
+    reading: v("reading"), writing: v("writing"), mathematics: v("mathematics"),
+    behaviour: v("behaviour"), strengths: v("strengths"), concerns: v("concerns"),
+  };
+}
+
+$("go").onclick = async () => {
+  err(); const b = $("go"); const payload = collect();
+  if (!payload.grade) return err("Please choose the learner's grade.");
+  b.disabled = true; b.textContent = "Generating... this can take up to a minute";
+  try { showPlan(await api("/api/ieps/generate", send("POST", payload))); }
+  catch (e) { err(e.message); }
+  finally { b.disabled = false; b.textContent = "Generate IEP draft"; }
+};
+
+// ---------- Plan editor ----------
+const RO = new Set();
+const NUM = new Set(["minutes_per_week", "due_term", "term"]);
+const DATE = new Set(["start_date", "end_date"]);
+
+function showPlan(r) {
+  rec = r; plan = structuredClone(r.final || r.ai_draft); locked = !!r.approved_at;
+  location.hash = r.id; $("formView").hidden = true; $("planView").hidden = false; draw();
+}
+
+function grow(t) { t.style.height = "auto"; t.style.height = t.scrollHeight + 2 + "px"; }
+
+function field(obj, k) {
+  const v = obj[k];
+  if (RO.has(k)) return el("span", "ro", nice(v));
+  let i;
+  if (NUM.has(k)) {
+    i = el("input"); i.type = "number"; i.min = 0; i.value = v ?? "";
+    i.oninput = () => obj[k] = i.value === "" ? null : +i.value;
+  } else if (DATE.has(k)) {
+    i = el("input"); i.type = "date"; i.value = v || "";
+    i.oninput = () => obj[k] = i.value;
+  } else {
+    const list = Array.isArray(v);
+    i = el("textarea"); i.value = list ? v.join("\n") : v ?? "";
+    i.oninput = () => { obj[k] = list ? i.value.split("\n").filter(x => x.trim()) : i.value; grow(i); };
+    requestAnimationFrame(() => grow(i));
+  }
+  i.disabled = locked; return i;
+}
+
+function labelled(parent, obj, k, text) { parent.appendChild(el("label", "", text || label(k))); parent.appendChild(field(obj, k)); }
+
+function table(rows, cols, blank) {
+  const box = el("div", "scroll"), t = el("table"), head = t.createTHead().insertRow();
+  cols.forEach(c => head.appendChild(el("th", "", label(c))));
+  const canEdit = blank && !locked;
+  if (canEdit) head.appendChild(el("th"));
+  const body = t.createTBody();
+  rows.forEach((r, n) => {
+    const tr = body.insertRow();
+    cols.forEach(c => tr.insertCell().appendChild(field(r, c)));
+    if (canEdit) { const b = el("button", "x", "×"); b.title = "Remove row"; b.onclick = () => { rows.splice(n, 1); draw(); }; tr.insertCell().appendChild(b); }
+  });
+  box.appendChild(t);
+  if (canEdit) { const b = el("button", "add", "+ Add row"); b.onclick = () => { rows.push({ ...blank }); draw(); }; box.appendChild(b); }
+  return box;
+}
+
+function section(title) { const f = el("fieldset"); f.appendChild(el("legend", "", title)); $("planView").appendChild(f); return f; }
+
+function draw() {
+  const V = $("planView"); V.replaceChildren(); const L = rec.learner;
+
+  const bar = el("div", "bar"), st = el("span", "badge " + (locked ? "ok" : "draft"),
+    locked ? `Approved by ${rec.approved_by} on ${nice(rec.approved_at)}` : "DRAFT: not yet approved");
+  const btns = el("span");
+  const mk = (text, cls, fn) => { const b = el("button", cls, text); b.onclick = fn; btns.appendChild(b); };
+  mk("New IEP", "alt", () => { location.hash = ""; V.hidden = true; $("formView").hidden = false; });
+  if (!locked) mk("Save edits", "alt", () => run(save));
+  mk("Download Word file", "alt", () => run(async () => { if (!locked) await save(); window.location = `${API}/api/ieps/${rec.id}/export`; }));
+  if (!locked) mk("Approve", "", () => run(approve));
+  bar.append(st, btns); V.appendChild(bar);
+
+  V.appendChild(el("div", "note", "AI-assisted draft. Review, verify and adapt all content using assessment evidence and professional judgement before implementation."));
+
+  const sum = el("div", "summary");
+  [`${L.name}, ${L.grade}, age ${L.age}. ${L.school}`,
+   `Identified need: ${L.diagnosis.join(", ")}`,
+   `Parent/carer: ${L.parent_name || "not entered"}. Consent: ${L.consent_given ? "given" + (L.consent_date ? " on " + nice(L.consent_date) : "") : "not yet recorded"}`,
+   `Team: ${L.team.map(m => `${m.name} (${m.role})`).join("; ") || "not entered"}`]
+    .forEach(t => sum.appendChild(el("div", "", t)));
+  V.appendChild(sum);
+
+  // Information still needed: a to-do list on screen. Anything left prints in the Word file.
+  const need = plan.information_needed;
+  if (need.length) {
+    const f = section(`Still to confirm (${need.length})`); f.classList.add("todo");
+    f.appendChild(el("div", "", locked ? "These items were still open at approval."
+      : "Resolve each item, then tick it off. Anything left is printed in the document."));
+    need.forEach((text, n) => {
+      const row = el("div", "item"), i = el("textarea"); i.value = text; i.rows = 2; i.disabled = locked;
+      i.oninput = () => need[n] = i.value; row.appendChild(i);
+      if (!locked) { const b = el("button", "alt", "Done"); b.onclick = () => { need.splice(n, 1); draw(); }; row.appendChild(b); }
+      f.appendChild(row);
+    });
+  }
+
+  let s = section("Strengths"); s.appendChild(field(plan, "strengths")); s.appendChild(el("label", "", "One item per line"));
+  s = section("Present levels"); s.appendChild(field(plan, "present_levels"));
+  s = section("Identified needs"); s.appendChild(field(plan, "needs")); s.appendChild(el("label", "", "One item per line"));
+
+  plan.goals.forEach((g, n) => {
+    const f = section(`Goal ${n + 1}`);
+    ["area", "annual_goal", "condition", "behaviour", "criterion", "measurement", "baseline", "evidence"].forEach(k => labelled(f, g, k));
+    labelled(f, g, "due_term", "Due by end of term (1, 2 or 3)");
+    f.appendChild(el("label", "", "Benchmarks")); f.appendChild(table(g.benchmarks, ["term", "target"]));
+  });
+
+  s = section("Accommodations");
+  s.appendChild(table(plan.accommodations, ["accommodation", "reason", "frequency"], { accommodation: "", reason: "", frequency: "" }));
+  s = section("Teaching strategies"); s.appendChild(field(plan, "teaching_strategies")); s.appendChild(el("label", "", "One item per line"));
+  s = section("Services and professional roles");
+  s.appendChild(table(plan.services, ["provider", "service", "minutes_per_week", "place", "start_date", "end_date"],
+    { provider: "", service: "", minutes_per_week: null, place: "", start_date: "", end_date: "" }));
+  s = section("Transition"); s.appendChild(field(plan, "transition"));
+  s = section("Progress monitoring"); s.appendChild(field(plan, "monitoring"));
+}
+
+async function run(fn) { err(); try { await fn(); } catch (e) { err(e.message); } }
+
+async function save() { rec = await api(`/api/ieps/${rec.id}`, send("PUT", plan)); plan = structuredClone(rec.final); draw(); }
+
+async function approve() {
+  const who = prompt("Approved by (name and role):");
+  if (!who) return;
+  await save();
+  rec = await api(`/api/ieps/${rec.id}/approve`, send("POST", { approved_by: who }));
+  showPlan(rec);
+}
+
+// Reopen a saved plan from the address, e.g. index.html#3
+if (location.hash.length > 1) run(async () => showPlan(await api("/api/ieps/" + location.hash.slice(1))));
+</script>
+</body>
+</html>
